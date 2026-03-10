@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        form {
+            max-width: 700px;
+        }
+
+        fieldset {
+            margin-bottom: 20px;
+            padding: 15px;
+        }
+
+        legend {
+            font-weight: bold;
+        }
+
+        /* Alinha horizontalmente os campos da primeira seção */
+        .dados-pessoais {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .dados-pessoais div {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 150px;
+        }
+
+        .idade {
+            margin-top: 10px;
+        }
+
+        .perfil textarea {
+            width: 100%;
+            height: 80px;
+        }
+
+        .perfil select {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .interesses label {
+            display: block;
+        }
+
+        button[type="submit"] {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<form action="index.html" method="post">
+    <h1>Cadastrar usuário</h1>
+
+    <!-- Seção 1: Dados Pessoais -->
+    <fieldset>
+        <legend>1 Dados Pessoais</legend>
+        <div class="dados-pessoais">
+            <div>
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Digite seu email" required>
+            </div>
+            <div>
+                <label for="senha">Senha:</label>
+                <input type="password" id="senha" name="senha" required>
+            </div>
+            <div>
+                <label for="confirmaSenha">Confirma Senha:</label>
+                <input type="password" id="confirmaSenha" name="confirmaSenha" required>
+            </div>
+        </div>
+        <div class="idade">
+            <p>Idade:</p>
+            <input type="radio" id="acima17" name="idade" value="acima17" required>
+            <label for="acima17">Acima 17</label>
+            <input type="radio" id="abaixo17" name="idade" value="abaixo17">
+            <label for="abaixo17">Abaixo ou igual 17</label>
+        </div>
+    </fieldset>
+
+    <!-- Seção 2: Perfil -->
+    <fieldset>
+        <legend>2 Perfil</legend>
+        <div class="perfil">
+            <label for="descricao">Descrição:</label>
+            <textarea id="descricao" name="descricao" placeholder="Escreva sobre você..."></textarea>
+
+            <label for="perfilTrabalho">Perfil Trabalho:</label>
+            <select id="perfilTrabalho" name="perfilTrabalho">
+                <option value="front-end">Front-End Developer</option>
+                <option value="back-end">Back-End Developer</option>
+                <option value="fullstack">Fullstack Developer</option>
+            </select>
+
+            <div class="interesses">
+                <p>Interesses:</p>
+                <input type="checkbox" id="programador" name="interesses" value="programador">
+                <label for="programador">Programador</label>
+
+                <input type="checkbox" id="design" name="interesses" value="design">
+                <label for="design">Design</label>
+
+                <input type="checkbox" id="analista" name="interesses" value="analista">
+                <label for="analista">Analista</label>
+            </div>
+        </div>
+    </fieldset>
+
+    <button type="submit">Enviar dados</button>
+</form>
+
+</body>
+</html>
